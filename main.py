@@ -28,6 +28,10 @@ def build_entry() -> str:
         )
     if not entry.strip():
         raise ValueError("entry is empty or only whitespace")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line with no line breaks")
+    if not entry.endswith("."):
+        raise ValueError("entry must end with a full stop")
     return entry
 
 
